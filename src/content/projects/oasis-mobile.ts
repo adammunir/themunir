@@ -79,7 +79,6 @@ export const oasisMobile: Project = {
       eyebrow: "The whole surface",
       title: "Setup, invites, wizards, maps, and tablet, in one system.",
       body: "Controller pairing, the invite and handover flow, the TRUE ET wizard, and zone mapping all share one set of sheets, cards, and action bars.",
-      count: "248",
       device: "phone",
       shots: [
         s("onboarding-01-connect-controller", "Connect controller"),
@@ -150,8 +149,8 @@ export const oasisMobile: Project = {
     },
     {
       phase: "Systemize and document",
-      did: "I pulled the work into one set of sheets, cards, and action bars across 248 mobile screens. Every Phase 2 page opens with what the app does today and what is designed ahead. I also audited strings on both platforms, 975 on iOS against 160 on Android with no shared keys, and wrote an irrigation glossary for four languages.",
-      artifacts: ["248-screen design system", "“In the app today” headers", "String parity audit", "Irrigation glossary"],
+      did: "I pulled the work into one set of sheets, cards, and action bars across the pairing, setup, and ownership handover flows. Every Phase 2 page opens with what the app does today and what is designed ahead. I also audited strings on both platforms, 975 on iOS against 160 on Android with no shared keys, and wrote an irrigation glossary for four languages.",
+      artifacts: ["Shared component patterns for setup and handover", "“In the app today” headers", "String parity audit", "Irrigation glossary"],
       changed: "Design stopped promising what the app couldn't do yet, and the two apps stopped saying different things to the same person.",
     },
   ],
