@@ -1,12 +1,12 @@
 export const profile = {
   name: "Adam Munir",
-  role: "Senior Product Designer & UX Engineer",
+  role: "Senior Product Designer",
   location: "Orange, California",
   employer: "The Toro Company",
   email: "adam@themunir.com",
-  thesis: "I make complex products\n<em>easier to use.</em>\nFrom research to software.",
+  thesis: "I design software that makes complex work easier.",
   intro:
-    "I'm Adam, a Senior Product Designer at The Toro Company. I combine UX research, interaction design, and hands-on web development to help people understand connected systems, complete important tasks, and recover when something goes wrong.",
+    "I’m Adam, a Senior Product Designer at Toro. I spend time with the people doing the work, then use what I learn to design clearer workflows. I also build parts of the product, so the details that matter make it into the software people use.",
   links: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/adammunirr" },
   ],

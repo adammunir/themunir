@@ -12,7 +12,7 @@ export const icentral: Project = {
   slug: "icentral",
   title: "iCentral",
   tagline:
-    "Commercial irrigation for a whole city's parks, rebuilt around the map. I researched and designed it in Figma, then helped build it across the web app and the API.",
+    "Three clear access choices for parks teams sharing control of irrigation across many sites.",
   accent: "#FF6B57",
   year: "2024 — 2026",
   role: "UX researcher and designer, then front-end and API engineer on my own designs",
@@ -83,14 +83,14 @@ export const icentral: Project = {
     },
     { kind: "film", src: "/work/icentral/film.mp4?v=teaser", poster: "/work/icentral/film.jpg?v=teaser", title: "The new iCentral" },
   ],
-  headline: { value: "Understand. Act. Recover.", label: "Multi-site control shaped around the work an operator needs to do." },
+  headline: { value: "Give a teammate the right access.", label: "Three clear choices over 25 legacy permission flags." },
   tldr: {
     problem:
-      "iCentral runs commercial irrigation for parks departments, campuses, and contractors managing many sites. The legacy app was one page per task, with no way to see a whole account on a map or act on many controllers at once, and its access settings were too complex for anyone to reason about.",
+      "Parks teams needed to share control across many sites. The old system exposed the underlying permissions, making it difficult for an admin to tell what a colleague could do.",
     did:
-      "I audited competing products, set a North Star and three experience pillars, and designed the new iCentral around a map-first Home, bulk control, and plain-language access. In 2026 I joined the build and made my own designs real: the shared table, the header and account switching, the Help Center, in-app feedback, and the access rebuild across the web app and the API.",
+      "I designed three access choices around what an admin needs to decide, then implemented the flow across the web app and API without changing the legacy permission model.",
     result:
-      "The redesign is in beta. I implemented clearer access choices, shared table behavior, and feedback workflows across the web app and API. The existing permission model stays compatible with the legacy app; usability and adoption outcomes remain to be measured.",
+      "The redesign is in beta and compatible with the legacy app. Adoption and usability haven’t been measured yet.",
   },
   context: [
     "<strong>iCentral</strong> is Toro's central control for Rain Master Eagle and Eagle Plus controllers. Its users are city parks and recreation departments, municipalities, school and college campuses, and grounds teams managing many sites.",

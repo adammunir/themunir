@@ -40,12 +40,46 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
   const next = projects[(projects.indexOf(p) + 1) % projects.length];
   const chapters = allChapters.filter((c) => c.id !== "process" || p.process);
   const n = (id: string) => String(chapters.findIndex((c) => c.id === id) + 1).padStart(2, "0");
+  const leadKinds = slug === "lynx" ? ["compare", "duo"] : slug === "spatial-adjust" ? ["zoom"] : [];
+  const lead = leadKinds.flatMap((kind) => {
+    const scene = p.showcase?.find((block) => block.kind === kind);
+    return scene ? [scene] : [];
+  });
+  const remaining = p.showcase?.filter((scene) => !lead.includes(scene));
 
   return (
     <article style={{ ["--accent" as string]: p.accent }}>
       <Hero p={p} />
       <Tldr p={p} />
-      {p.showcase && <Showcase blocks={p.showcase} accent={p.accent} />}
+      {slug === "icentral" && <AccessDecision />}
+      {lead.length > 0 && <Showcase blocks={lead} accent={p.accent} />}
+      {slug !== "icentral" && lead.length === 0 && p.design.decisions[0] && (
+        <DecisionPreview decision={p.design.decisions[0]} />
+      )}
+      <Cover p={p} />
+
+      <section className="shell pb-16" aria-label="Project details">
+        <dl className="grid grid-cols-2 gap-6 border-t border-line pt-6 text-[15px] md:grid-cols-3">
+          {[
+            ["Team", p.team],
+            ["Timeline", p.duration],
+            ["Platforms", p.platforms.join(", ")],
+          ].map(([k, v]) => (
+            <div key={k}>
+              <dt className="label mb-2">{k}</dt>
+              <dd className="text-paper/85">{v}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="mt-8 flex flex-wrap items-center gap-2">
+          <span className="label mr-3">What I owned</span>
+          {p.owned.map((c) => (
+            <span key={c} className="rounded-full border border-line-strong px-3.5 py-1.5 text-[13px] text-paper/85">
+              {c}
+            </span>
+          ))}
+        </div>
+      </section>
 
       <div className="shell grid gap-12 xl:grid-cols-12">
         <aside className="xl:col-span-2">
@@ -184,7 +218,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
 
           <Chapter id="outcome" n={n("outcome")} title="Outcome">
             <Prose paragraphs={[p.outcome.intro]} />
-            <Metrics metrics={p.outcome.metrics} accent={p.accent} big />
+            {p.outcome.metrics.length > 0 && <Metrics metrics={p.outcome.metrics} accent={p.accent} big />}
           </Chapter>
 
           <Chapter id="reflection" n={n("reflection")} title="Reflection">
@@ -194,6 +228,14 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
         </div>
       </div>
 
+      {remaining && remaining.length > 0 && (
+        <section aria-labelledby="walkthrough-title">
+          <div className="shell border-t border-line pt-16">
+            <h2 id="walkthrough-title" className="font-display text-[clamp(2rem,4vw,3.75rem)] leading-none">Product walkthrough</h2>
+          </div>
+          <Showcase blocks={remaining} accent={p.accent} />
+        </section>
+      )}
       <NextStation p={next} />
     </article>
   );
@@ -201,10 +243,10 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
 
 function Hero({ p }: { p: Project }) {
   return (
-    <header className="pt-40 pb-16">
+    <header className="pt-24 pb-8 sm:pt-32">
       <div className="shell">
         <p className="label mb-8 flex gap-4">
-          <Link href="/#work" className="hover:!text-paper">← The pipeline</Link>
+          <Link href="/#work" className="hover:!text-paper">← Selected work</Link>
           <span style={{ color: p.accent }}>Case study</span>
           <span>{p.year}</span>
         </p>
@@ -214,47 +256,78 @@ function Hero({ p }: { p: Project }) {
           </ViewTransition>
         </h1>
         <p className="mt-8 max-w-3xl text-lede text-paper/75">{p.tagline}</p>
-        <dl className="mt-16 grid grid-cols-2 gap-8 border-t border-line pt-6 text-[15px] md:grid-cols-4">
-          {[
-            ["Role", p.role],
-            ["Team", p.team],
-            ["Timeline", p.duration],
-            ["Platforms", p.platforms.join(", ")],
-          ].map(([k, v]) => (
-            <div key={k}>
-              <dt className="label mb-2">{k}</dt>
-              <dd className="text-paper/85">{v}</dd>
-            </div>
-          ))}
-        </dl>
-        <div className="mt-8 flex flex-wrap items-center gap-2">
-          <span className="label mr-3">What I owned</span>
-          {p.owned.map((c) => (
-            <span key={c} className="rounded-full border border-line-strong px-3.5 py-1.5 text-[13px] text-paper/85">
-              {c}
-            </span>
-          ))}
-        </div>
+        <p className="mt-4 max-w-3xl text-[15px] leading-relaxed text-paper/65">
+          <span className="font-medium text-paper/85">My role:</span> {p.role}
+        </p>
       </div>
-      <nav className="shell mb-10 flex flex-wrap gap-3" aria-label="Read this case study">
+      <nav className="shell mt-6 flex flex-wrap gap-3" aria-label="Read this case study">
         {[["#summary", "Overview"], ["#design", "Key decisions"], ["#engineering", "Implementation"], ["#outcome", "Results & next steps"]].map(([href, label]) => (
           <a key={href} href={href} className="rounded-full border border-line-strong px-5 py-3 text-[14px] transition-colors hover:border-paper focus-visible:outline-2 focus-visible:outline-offset-4">{label} ↘</a>
         ))}
       </nav>
-      <div className="shell mt-16">
-        <ViewTransition name={`cover-${p.slug}`} share="morph" default="none">
-          <div className="overflow-hidden rounded-[24px] bg-ink-2 ring-1 ring-line">
-            <Media media={p.cover} priority sizes="(min-width: 1440px) 1344px, 100vw" />
-          </div>
-        </ViewTransition>
-      </div>
     </header>
+  );
+}
+
+function Cover({ p }: { p: Project }) {
+  return (
+    <div className="shell my-12 sm:my-20">
+      <ViewTransition name={`cover-${p.slug}`} share="morph" default="none">
+        <div className="overflow-hidden rounded-[24px] bg-ink-2 ring-1 ring-line">
+          <Media media={p.cover} sizes="(min-width: 1440px) 1344px, 100vw" />
+        </div>
+      </ViewTransition>
+    </div>
+  );
+}
+
+function DecisionPreview({ decision }: { decision: Project["design"]["decisions"][number] }) {
+  return (
+    <section className="shell" aria-labelledby="decision-preview-title">
+      <div className="max-w-4xl rounded-[20px] border border-line bg-ink-2 p-6 sm:p-8">
+        <p className="label text-[var(--accent)]">Key design decision</p>
+        <h2 id="decision-preview-title" className="font-display mt-3 text-[clamp(1.75rem,3vw,2.75rem)] leading-tight">
+          {decision.title}
+        </h2>
+        <p className="mt-3 max-w-3xl text-[17px] leading-relaxed text-paper/80">{decision.choice}</p>
+        <a href="#design" className="mt-4 inline-block text-sm underline decoration-paper/40 underline-offset-4">See the design decisions ↓</a>
+      </div>
+    </section>
+  );
+}
+
+function AccessDecision() {
+  return (
+    <figure className="shell pb-12" aria-labelledby="access-decision-title">
+      <p className="label text-[var(--accent)]">Key design decision · schematic</p>
+      <h2 id="access-decision-title" className="font-display mt-3 text-[clamp(2rem,4vw,3.75rem)] leading-[1.05]">
+        Give a teammate access without decoding 25 flags
+      </h2>
+      <div className="mt-6 grid gap-px overflow-hidden rounded-[20px] border border-line bg-line md:grid-cols-2">
+        <div className="bg-ink-2 p-6 sm:p-8">
+          <p className="label">Before · legacy model</p>
+          <p className="mt-3 text-[18px]">25 permission flags, a role, and per-controller access</p>
+          <p className="mt-3 text-paper/70">An admin had to piece together which settings would let a colleague do their job.</p>
+        </div>
+        <div className="bg-ink-2 p-6 sm:p-8">
+          <p className="label">After · access picker in beta</p>
+          <ul className="mt-3 space-y-2 text-[18px]">
+            <li>Full Access Plus</li>
+            <li>Custom <span className="text-paper/70">· choose from six options</span></li>
+            <li>View Only</li>
+          </ul>
+        </div>
+      </div>
+      <figcaption className="mt-4 max-w-3xl text-[15px] text-paper/70">
+        I dropped a proposed new flag. The simpler choices map to the existing model, so the legacy app can still read the same permissions.
+      </figcaption>
+    </figure>
   );
 }
 
 function Tldr({ p }: { p: Project }) {
   return (
-    <section id="summary" aria-label="Summary" className="shell scroll-mt-28 pb-24">
+    <section id="summary" aria-label="Summary" className="shell scroll-mt-28 pb-12 sm:pb-20">
       <div className="grid gap-px overflow-hidden rounded-[24px] border border-line bg-line lg:grid-cols-12">
         <div className="flex flex-col justify-between bg-ink-2 p-8 lg:col-span-4 lg:p-10">
           <p className="label">The 60-second read</p>

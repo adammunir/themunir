@@ -11,7 +11,7 @@ const s = (name: string, alt: string, title?: string): Shot => ({
 export const helix: Project = {
   slug: "helix",
   title: "Toro Helix",
-  tagline: "A local-first product-intelligence app where the numbers are computed in code, and the AI is only allowed to explain them.",
+  tagline: "Helping product teams check the evidence behind a finding before they act on it.",
   accent: "#FF5A6E",
   year: "2026",
   role: "Sole researcher, UX designer & builder",
@@ -82,14 +82,14 @@ export const helix: Project = {
       ],
     },
   ],
-  headline: { value: "300", label: "binary UX probes across 13 routes, so “is it good?” becomes a score with evidence" },
+  headline: { value: "Check why it matters.", label: "Open the evidence behind a score without leaving the review." },
   tldr: {
     problem:
-      "Product signals are scattered across analytics, code, the bug tracker, and docs, and AI-generated “insights” are hard to trust. A model that makes up a confident number is worse than no model, so the experience has to show where every number comes from.",
+      "Product and engineering leads had to reconcile conflicting numbers across several tools before they could decide what to fix. An AI explanation without a source added another claim to check.",
     did:
-      "I researched, designed, and built Helix on my own: a desktop app where every score is computed in code and links to its evidence, with an optional on-device AI that may only explain. I then audited my own UX with a 300-probe rubric.",
+      "I designed a review flow that links every finding to the evidence behind it and labels missing data explicitly. I built the desktop pilot with separately computed scores and an optional on-device model that explains those scores.",
     result:
-      "The baseline UX score was 68.8%, with 6 of 13 routes under threshold, and I published it. After fixes: zero clipped elements, zero failing contrast nodes across 1,298 text nodes per theme, 26/26 animation checks, and 40/40 interaction states matching the design.",
+      "Helix is an internal pilot with product and engineering leads. Reviewers can inspect the source of a finding in the app. I audited the interface for usability issues; adoption and decision-making impact are not yet measured.",
   },
   context: [
     "Helix began as one question: why does every product review start with twenty minutes of arguing about whose number is right? The analytics, the bug tracker, the code, and the docs each told part of the story, and none of them told it alone.",
@@ -229,16 +229,17 @@ export const helix: Project = {
       { title: "Design drift, caught automatically", problem: "Screens drifted from the design route by route, and the gaps were easy to miss by eye.", solution: "Per-route visual comparisons against the design, style audits that fail on leftover legacy styling, and interaction-state comparisons: 40 of 40 match." },
       { title: "Installers on both platforms, quickly", problem: "The pilot users needed Windows and macOS installers before the main app was ready to ship that way.", solution: "A cross-platform pilot build produced automatically alongside the main app, plus a browser mode for fast design checks." },
     ],
-  },
-  outcome: {
-    intro: "Helix is an internal pilot, so I measure quality rather than adoption. Where a re-score was only partial, I say so.",
-    metrics: [
+    numbers: [
       { value: 68.8, decimals: 1, suffix: "%", label: "Baseline UX score, published before fixing anything", source: "UX audit baseline report" },
       { value: 0, label: "Clipped elements across all 13 routes after fixes", source: "UX re-score report" },
       { value: 0, label: "Failing contrast nodes, across 1,298 text nodes per theme", source: "Design-parity sign-off report" },
       { value: 26, suffix: "/26", label: "Animation verification checks passing", source: "Design-parity sign-off report" },
       { value: 40, suffix: "/40", label: "Interaction states matching the design", source: "Design-parity sign-off report" },
     ],
+  },
+  outcome: {
+    intro: "The pilot lets reviewers trace findings to their sources and distinguish missing data from a measured zero. The implementation checks above establish what passed; they don’t establish adoption or faster product reviews.",
+    metrics: [],
   },
   reflection: [
     "Publishing a 68.8% score for my own product was uncomfortable, and it was the most persuasive thing I did. People trust a rubric that's willing to fail you.",
