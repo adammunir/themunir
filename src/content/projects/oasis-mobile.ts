@@ -79,7 +79,6 @@ export const oasisMobile: Project = {
       eyebrow: "The whole surface",
       title: "Setup, invites, wizards, maps, and tablet, in one system.",
       body: "Controller pairing, the invite and handover flow, the TRUE ET wizard, and zone mapping all share one set of sheets, cards, and action bars.",
-      count: "248",
       device: "phone",
       shots: [
         s("onboarding-01-connect-controller", "Connect controller"),
@@ -107,7 +106,7 @@ export const oasisMobile: Project = {
     did:
       "I led UX research and design for the Oasis mobile and tablet apps, grounded in 15 homeowner interviews, 50+ beta sessions, and 100+ hours of support and sales calls: controller pairing, role-aware dashboards, the invite and ownership handover, a plain-language TRUE ET wizard, and zones placed on a satellite map. I also built the pieces around the app: the localization pipeline and the analytics that pinned down field failures.",
     result:
-      "The app shipped on iOS, Android, and iPadOS. The design system covers 248 mobile screens, the localization pipeline validated about 4,500 translations in four languages, and Phase 2 is designed ahead with every page marking what the app does today.",
+      "Oasis shipped on iOS, Android, and iPadOS with role-aware setup and ownership handover. The case separates shipped features from Phase 2 proposals.",
   },
   context: [
     "Toro Oasis lets <strong>landscape contractors</strong> set up smart controllers for their clients, then hand the property to a <strong>homeowner</strong> or family. The contractor wants speed and repeatability across dozens of jobs. The homeowner wants to know what the system is doing and to trust it.",
@@ -150,8 +149,8 @@ export const oasisMobile: Project = {
     },
     {
       phase: "Systemize and document",
-      did: "I pulled the work into one set of sheets, cards, and action bars across 248 mobile screens. Every Phase 2 page opens with what the app does today and what is designed ahead. I also audited strings on both platforms, 975 on iOS against 160 on Android with no shared keys, and wrote an irrigation glossary for four languages.",
-      artifacts: ["248-screen design system", "“In the app today” headers", "String parity audit", "Irrigation glossary"],
+      did: "I pulled the work into one set of sheets, cards, and action bars across the pairing, setup, and ownership handover flows. Every Phase 2 page opens with what the app does today and what is designed ahead. I also audited strings on both platforms, 975 on iOS against 160 on Android with no shared keys, and wrote an irrigation glossary for four languages.",
+      artifacts: ["Shared component patterns for setup and handover", "“In the app today” headers", "String parity audit", "Irrigation glossary"],
       changed: "Design stopped promising what the app couldn't do yet, and the two apps stopped saying different things to the same person.",
     },
   ],
@@ -298,17 +297,13 @@ export const oasisMobile: Project = {
     ],
     numbers: [
       { value: 4, label: "Languages through the localization pipeline", source: "Localization QA reports" },
+      { value: 4500, prefix: "~", label: "Translations validated across iOS and Android", source: "Localization QA reports (4,484 to 4,536 across reports)" },
     ],
   },
   outcome: {
     intro:
-      "App Store adoption figures aren't mine to publish, so these numbers describe the design and its delivery, not the market.",
-    metrics: [
-      { value: 248, label: "Mobile screens in one design system", source: "Design file index" },
-      { value: 50, label: "Bottom-sheet states designed for five TRUE ET agronomy inputs", source: "Design file index" },
-      { value: 4500, prefix: "~", label: "Translations validated across iOS and Android", source: "Localization QA reports (4,484 to 4,536 across reports)" },
-      { value: 9, label: "Narrated tutorial videos for invites, access, and ownership transfer", source: "Tutorial video library" },
-    ],
+      "The shipped app gives contractors a setup path and homeowners a way to take over the property in the app. Adoption figures aren’t public. Proposed Phase 2 changes still need field testing with contractors.",
+    metrics: [],
   },
   reflection: [
     "The hardest part of Oasis wasn't any one screen. It was holding two people in mind at once: the pro in a hurry and the homeowner who has to trust what the pro left behind.",

@@ -6,17 +6,17 @@ const image = (name: string, alt: string, width = 2254, height = 1396): Media =>
 
 export const onehubtv: Project = {
   slug: "onehubtv", title: "OneHubTV", year: "2020 — 2022", accent: "#E6C95A",
-  tagline: "Helping viewers discover content, understand the packages, and get to watching.",
+  tagline: "Letting streaming viewers see what they can watch before choosing a package.",
   role: "Senior UI/UX Designer", team: "Creative, product, engineering, and QA at Vision247",
   duration: "2020 — 2022", platforms: ["Web", "Mobile", "TV exploration"],
   owned: ["Research", "UX", "UI", "Prototyping", "Design system"],
   stack: ["Interaction design", "Prototyping", "Product analytics", "Reusable UI"],
   cover: image("newonehub.png", "OneHubTV redesigned streaming homepage and content presentation"),
-  headline: { value: "Find. Choose. Watch.", label: "A clearer journey from exploring the catalogue to choosing a package." },
+  headline: { value: "See what’s on before you subscribe.", label: "Bring free viewing and the catalogue ahead of package selection." },
   tldr: {
-    problem: "Viewers needed to understand an unfamiliar streaming service with a complex mix of free content and channel packages. Navigation and package presentation made choosing what to watch harder than it needed to be.",
-    did: "I redesigned the web experience, explored mobile adaptations, and worked with creative, engineering, and QA partners. Participant feedback and analytics informed navigation, content previews, and package presentation.",
-    result: "The redesign brought content discovery, package selection, and account navigation into a shared interface language. Historical outcome figures are being reconciled; this story focuses on the decisions and delivered design work.",
+    problem: "People arriving at a new streaming service couldn’t tell from a package name whether it carried what they wanted to watch.",
+    did: "I used viewer feedback and analytics to put the catalogue and free-watch route up front. Then I designed consistent package cards so people could compare the channels they were choosing between.",
+    result: "The team delivered the web redesign. Viewers could explore the catalogue before choosing a package. Mobile adaptations shown here were explorations; conversion figures are not reported because the historical definitions differ.",
   },
   context: ["OneHubTV was Vision247's own streaming product, built for audiences including people looking for content from their country of origin. The experience needed to explain what was available before asking a new viewer to commit.", "I joined to investigate the interface and conversion journey. The challenge extended beyond visual polish: viewers needed a clearer account of the catalogue, packages, and routes into watching."],
   research: {
@@ -45,17 +45,17 @@ export const onehubtv: Project = {
 
 export const hyperjar: Project = {
   slug: "hyperjar", title: "HyperJar Kids Card", year: "2020", accent: "#B7A1EF",
-  tagline: "Helping parents understand and join a new family money product.",
+  tagline: "Helping parents understand the Kids Card and know whether they joined the waitlist.",
   role: "Product design for the Kids Card launch", team: "Product, marketing, engineering, and analytics at HyperJar",
   duration: "2020 launch", platforms: ["Web", "App presentation", "Physical card"],
   owned: ["UX", "UI", "Prototyping", "Design system", "Content"],
   stack: ["Interaction design", "Launch experience", "Verification flows", "Visual design"],
   cover: image("HPJ_1.png", "HyperJar Kids Card physical design exploration", 692, 672),
-  headline: { value: "Clarity before commitment.", label: "Connect the card, app, and registration journey into an understandable offer." },
+  headline: { value: "Know what you’re signing up for.", label: "Show how the card and app work together, then make registration status explicit." },
   tldr: {
-    problem: "Parents needed to understand how a new Kids Card fit alongside the adult HyperJar product, what it offered, and what would happen when they registered their interest.",
-    did: "I designed the physical card and digital launch experience with product, marketing, and engineering partners, including the waitlist and email-verification interactions.",
-    result: "The work established a shared visual language for the card and launch experience. Historical waitlist figures need event and denominator clarification before being presented as conversion results.",
+    problem: "Parents had to decide whether the Kids Card fit their family before sharing personal information. After registering, they needed to know if there was another step.",
+    did: "I connected the card, app and launch page so parents could see what they were signing up for. I designed the waitlist and email-verification messages to show whether registration succeeded and what to do next.",
+    result: "The card and digital experience launched as one offer. I haven’t included a waitlist conversion rate because the historical click and registration counts don’t establish one.",
   },
   context: ["HyperJar was preparing to launch a free Kids Card alongside its adult product. The launch needed to communicate a financial proposition in language and visuals approachable to families.", "This case study covers the Kids Card launch. Broader budgeting, transaction categorization, and savings workflows are separate workstreams."],
   research: { methods: ["Existing analytics", "Questionnaire input", "Community feedback", "Design exploration"], findings: [

@@ -12,7 +12,7 @@ export const spatialAdjust: Project = {
   slug: "spatial-adjust",
   title: "Spatial Adjust",
   tagline:
-    "Getting superintendents to trust an algorithm with their water, and documenting it so rigorously that every sentence carries a citation.",
+    "Helping superintendents understand and review recommended watering changes before they reach a sprinkler.",
   accent: "#5BE38B",
   year: "2024 — 2026",
   role: "Researcher & UX designer · Invention originator · Built the guide system",
@@ -89,16 +89,16 @@ export const spatialAdjust: Project = {
     { kind: "film", src: "/work/spatial-adjust/film.mp4", poster: "/work/spatial-adjust/film.jpg", title: "Double Click · Dashboard overview" },
   ],
   headline: {
-    value: "1,312",
-    label: "of 1,337 claims verified against a pinned production release. The other 25 are flagged, not fudged.",
+    value: "Review the suggestion. Keep the last word.",
+    label: "See where a watering recommendation came from, then accept it, edit it, or leave it off."
   },
   tldr: {
     problem:
       "Spatial Adjust turns soil-moisture scans into per-station watering changes. It is the largest feature in Toro's golf operations dashboard. Superintendents have to trust it before they let it touch a single sprinkler, and that trust depends on guidance that explains the why and never drifts from the product.",
     did:
-      "I was the researcher and UX designer. I originated the Spatial Mapping invention in 2024. In 2026 I designed the guide experience on my own: 26 interactive guides and 27 videos in 11 languages, with a live recreation of the product UI in every figure and a ledger that cites every sentence. I built it too, front end and tooling.",
+      "I originated the Spatial Mapping concept. I later researched, designed, and built the guide experience for Spatial Adjust, showing how to compare measured moisture with a target and review, edit, or disable the suggested change.",
     result:
-      "The guides went live in October 2026. In 52 minutes, a four-expert review settled the vocabulary for every guide and video. 1,312 claims are verified, 6 are verified for beta, and 19 are openly marked as needing an expert. None is unverified.",
+      "The guides went live in October 2026. Expert review aligned the vocabulary across the guides and videos. I haven’t measured whether operators can complete the workflow unaided yet.",
   },
   context: [
     "On a golf course, water is the largest lever a superintendent controls and the easiest to get wrong. Toro's soil sensors measure moisture across a course. <strong>Spatial Adjust</strong> turns those measurements into a suggested runtime change for every irrigation station, then pushes the approved changes to the Lynx central control system. The UX challenge is trust: an expert has to be able to see why a suggestion was made, and stay in control of the result.",
@@ -304,17 +304,14 @@ export const spatialAdjust: Project = {
       { value: 26, label: "Interactive guides", source: "Guide release notes" },
       { value: 27, label: "Narrated videos", source: "Guide release notes" },
       { value: 11, label: "Languages (10 translations + English)", source: "Guide release notes" },
+      { value: 1312, label: "Claims verified against the pinned production release", source: "Claims ledger: 1,312 verified, 6 verified (beta), 19 needs expert, 0 unverified" },
+      { value: 19, label: "Claims openly marked “needs expert” instead of hidden", source: "Claims ledger" },
     ],
   },
   outcome: {
     intro:
       "I report what I measured and say plainly what I haven't. The followability study is written and tooled, with a target of at least 80% unaided completion across at least five people per round, but it has not run yet, so this case has no task-completion number.",
-    metrics: [
-      { value: 1312, label: "Claims verified against the pinned production release", source: "Claims ledger: 1,312 verified, 6 verified (beta), 19 needs expert, 0 unverified" },
-      { value: 19, label: "Claims openly marked “needs expert” instead of hidden", source: "Claims ledger" },
-      { value: 0, label: "Unverified claims shipped", source: "Claims ledger" },
-      { value: 52, suffix: " min", label: "Expert walkthrough that set the vocabulary for every guide and video", source: "Expert review sessions" },
-    ],
+    metrics: [],
   },
   reflection: [
     "The ledger changed how the team talks about documentation. We stopped arguing about whether a page is “good” and started asking whether a claim is verified.",

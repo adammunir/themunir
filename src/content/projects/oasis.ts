@@ -3,7 +3,7 @@ import type { Project } from "../types";
 export const oasis: Project = {
   slug: "oasis-bulls-eye",
   title: "Oasis Bulls Eye",
-  tagline: "A live 3D globe that turned an irrigation platform's analytics into something a leadership team can see breathe.",
+  tagline: "Giving product leaders a way to see where irrigation products are being adopted.",
   accent: "#4DA3FF",
   year: "2025 — 2026",
   role: "Sole researcher, designer, and builder (Bulls Eye) · UX lead across Oasis",
@@ -24,14 +24,14 @@ export const oasis: Project = {
       { src: "/work/oasis/globe-postcard.webp", width: 1600, height: 1000, alt: "", caption: "A postcard worth sharing" },
     ],
   },
-  headline: { value: "5 wks", label: "from a one-line brief to a live 3D globe that makes adoption something you can feel in a room. I researched, designed, and built it alone." },
+  headline: { value: "See where adoption took hold.", label: "Start with the trend since launch, then explore a region or switch to live activity." },
   tldr: {
     problem:
-      "Toro Oasis lets landscape contractors set up smart irrigation controllers and hand them over to homeowners. Leadership had no live picture of adoption, because the signal sat in analytics dashboards that only analysts opened.",
+      "Product leaders needed to see where connected irrigation products were gaining adoption. That information was buried in dashboards primarily used by analysts.",
     did:
-      "I researched the gap, designed the experience, and built it on my own. Bulls Eye is a 3D globe that replays the platform since launch and streams it live: app opens are pulses, watering zones are dots, and new controllers are arcs from Toro HQ. Every customer stays anonymous.",
+      "I made the replay since launch the default so a quiet live moment wouldn’t be mistaken for low adoption. I designed and built a globe that lets viewers move from the overall trend to regional activity without identifying customers.",
     result:
-      "It runs at a capped 60 fps on a wall display and switches between Oasis and Lynx in under a second. Satellite close-ups spend metered map budget only while each layer is under 92% of its monthly limit. An automated check fails the build if customer data could leak.",
+      "Bulls Eye shipped as an internal, access-controlled tool. Leaders could review the launch history or switch to live activity for Oasis and Lynx. I don’t have a measure of how often the tool informed decisions.",
   },
   context: [
     "Oasis is Toro's account-based irrigation platform for the home and landscape market. Contractors pair a controller over Bluetooth and Wi-Fi, build zones and programs, then invite the homeowner and transfer ownership. It runs on iOS, Android, the web, and an internal operations console.",
@@ -253,13 +253,8 @@ export const oasis: Project = {
   },
   outcome: {
     intro:
-      "Bulls Eye shipped as an internal tool behind a password gate. Across the wider Oasis program, the localization pipeline I commissioned and supervised took the app from English-only to four more languages.",
-    metrics: [
-      { value: 1, prefix: "<", suffix: " s", label: "To switch between Oasis and Lynx, without a reload", source: "Project documentation" },
-      { value: 8, label: "Bluetooth setup failures traced to one tablet model and one app build, after a vague “can't join Wi-Fi” report", source: "Product analytics, 2026" },
-      { value: 4500, prefix: "~", label: "Translations validated across iOS and Android, in 4 languages", source: "Localization QA reports (4,484 to 4,536 across reports)" },
-      { value: 5, suffix: " weeks", label: "From a one-line brief to a live, privacy-gated globe, designed and built solo", source: "Repository history, Sep to Oct 2026" },
-    ],
+      "Bulls Eye shipped internally with separate Oasis and Lynx views and anonymous activity. The display benchmarks show how it runs in a room; they don’t measure whether leadership made better decisions.",
+    metrics: [],
   },
   reflection: [
     "The presets program taught me where my evidence stops. Its time savings, 795 s down to 147 s, are modelled benchmark targets from an expert review, not field measurements, so I don't headline them. Round 2 with real contractors is what would turn the design into a result.",
