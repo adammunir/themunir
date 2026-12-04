@@ -3,7 +3,7 @@ import type { Project } from "../types";
 export const toroPipeline: Project = {
   slug: "toro-pipeline",
   title: "Toro Pipeline",
-  tagline: "A delivery-intelligence instrument that surfaced an 11-month slip hiding in plain sight.",
+  tagline: "Helping program leads see when a release moved and which plan it moved against.",
   accent: "#FFB547",
   year: "2026",
   role: "Solo researcher, UX designer & engineer",
@@ -18,14 +18,14 @@ export const toroPipeline: Project = {
     src: "art:rebaseline",
     alt: "Chart of a testing milestone that was rebaselined twice while its forecast slipped about eleven months.",
   },
-  headline: { value: "~11 mo", label: "of real schedule slip surfaced, invisible in every individual status deck" },
+  headline: { value: "See when the plan changed.", label: "Keep the original commitment visible alongside each revised forecast." },
   tldr: {
     problem:
-      "Program leads could not see the plan and the work on one axis. Planned dates lived in monthly slide decks, and the actual work lived in four separate tools for tests, defects, backlog, and analytics. Engineering said testing took too long, and QA said it got unstable builds late. Nobody could trust a view that favored a side.",
+      "Program leads couldn’t tell if a milestone had actually recovered or if the planned date had simply moved. Release work and commitments lived in different tools, and Engineering and QA were working from different evidence.",
     did:
-      "I was the researcher, the UX designer, and the engineer. I read 616 decks to find the 32 that mattered, then designed an instrument both sides could trust: a person confirms every value before it reaches a chart, the same code measures both teams, and stale data says so. I built it end to end, joining five systems on a single release key.",
+      "I traced the milestone history, then designed a timeline that keeps the original plan next to later forecasts. I gave both teams the same evidence rules, made stale data explicit, and built the release view across five systems.",
     result:
-      "One milestone had moved 8 times in 11 meetings, and its plan had been quietly rebaselined twice. Each deck reported variance against the latest plan only, which hid about 11 months of slip. Rebaseline detection became a required feature. One database now serves three products, behind about 1,377 automated tests.",
+      "The timeline exposed about 11 months of slip that the individual status decks obscured. Detecting changes to the baseline became a product requirement. I haven’t measured dashboard adoption or its effect on leadership decisions.",
   },
   context: [
     "Every month, product leadership reviews a slide deck per program: milestones, a plan column, a current column, and a comment. It is the plan of record, and it lives in slides.",
@@ -218,7 +218,7 @@ export const toroPipeline: Project = {
     numbers: [
       { value: 5, label: "Source systems joined", source: "Product documentation" },
       { value: 3, label: "Products served from one database", source: "Product documentation" },
-      { value: 143, label: "Commits in seven weeks, design through code, all mine", source: "Repository history, Sep to Oct 2026" },
+      { value: 83, label: "Missing or misleading empty states found and fixed", source: "Internal UI audit, Sep 2026" },
     ],
   },
   outcome: {
@@ -227,8 +227,7 @@ export const toroPipeline: Project = {
     metrics: [
       { value: 11, prefix: "~", suffix: " mo", label: "True slip, hidden by two silent rebaselines", source: "Internal timeline analysis, Sep 2026" },
       { value: 8, label: "Times one milestone moved in 11 meetings", source: "Internal timeline analysis, Sep 2026" },
-      { value: 83, label: "Missing or misleading empty states found and fixed", source: "Internal UI audit, Sep 2026" },
-      { value: 15, label: "Surfaces audited, one agent each, then adversarially checked", source: "Internal UI audit, Sep 2026" },
+
     ],
   },
   reflection: [

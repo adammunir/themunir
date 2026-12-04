@@ -4,7 +4,6 @@ import Link from "next/link";
 import { motion, useInView, useScroll, useSpring, useTransform } from "motion/react";
 import { ViewTransition, useRef } from "react";
 import { Media } from "@/components/case/Media";
-import { Lines } from "@/components/motion/Reveal";
 import type { Project } from "@/content/types";
 
 /**
@@ -19,17 +18,13 @@ export function Pipeline({ projects }: { projects: Project[] }) {
   const tipTop = useTransform(draw, (v) => `${v * 100}%`);
 
   return (
-    <section id="work" className="relative py-32" aria-labelledby="work-title">
-      <div className="shell mb-24 grid gap-10 sm:grid-cols-12">
-        <p className="label sm:col-span-3">01 — The pipeline</p>
+    <section id="work" className="relative py-14 sm:py-20" aria-labelledby="work-title">
+      <div className="shell mb-12 grid gap-4 sm:mb-16 sm:grid-cols-12">
+        <p className="label sm:col-span-3">01 · Portfolio</p>
         <div className="sm:col-span-9">
-          <Lines
-            text={"Real workflows.\nThoughtful decisions.\n<em>Working experiences.</em>"}
-            className="font-display text-title [&_em]:text-signal"
-          />
-          <p className="mt-8 max-w-2xl text-lede text-paper/70">
-            Selected work across enterprise tools, connected products, and streaming.
-            Follow the user problem through research, interaction design, and implementation.
+          <h2 id="work-title" className="font-display text-title">Selected work</h2>
+          <p className="mt-4 max-w-2xl text-lede text-paper/70">
+            The decisions behind the work, from research and interaction design to what shipped.
           </p>
         </div>
       </div>

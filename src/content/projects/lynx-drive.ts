@@ -46,7 +46,7 @@ export const lynxDrive: Project = {
     {
       kind: "compare",
       eyebrow: "Watering Plan · before and after",
-      title: "Same job, a screen that shows where you are.",
+      title: "Keep the station list and map together.",
       body: "The legacy Watering Plan put every column in one wide grid and left the map as a small image below it. I rebuilt it so the program list, the map, and the bulk adjustments share one screen. Plain labels and a breadcrumb show where you are, so a change takes fewer steps.",
       before: d("legacy-watering-plan", "Legacy Lynx Watering Plan: a wide program grid above a mostly empty map, with a stacked menu on the left."),
       after: d("desktop-hero-02-watering-plan-map", "Redesigned Lynx Watering Plan: stations in a list with a map below and bulk adjustments at the right."),
@@ -70,7 +70,7 @@ export const lynxDrive: Project = {
       title: "The same course, on the desk and in the field.",
       body: "The desktop docks the map under the report. The phone leads with the map, because in the field the question is “which head is this?”",
       desktop: d("desktop-hero-01-course-report-map", "Course Report with a docked station map and activity rail."),
-      phone: m("mobile-hero-01-map-clusters", "Lynx mobile map with clustered station counts."),
+      phone: m("mobile-hero-04-station-flagged", "Lynx mobile map with a flagged station and its context visible to the crew."),
     },
     {
       kind: "phone-walk",
@@ -125,14 +125,14 @@ export const lynxDrive: Project = {
       ],
     },
   ],
-  headline: { value: "Find. Act. Recover.", label: "Field research connected to map interactions, performance, and recovery." },
+  headline: { value: "What broke? Where is it?", label: "Start with the failure report at the desk and the map in the field." },
   tldr: {
     problem:
-      "Superintendents ran a course's irrigation from a desktop in the shed. The mobile app put that control in their pocket, but a field crash could lock a course out until the app was reinstalled, the map they open first was slow to appear, and the desktop UI couldn't evolve to match new designs.",
+      "Before sunrise, a golf-course superintendent needs to know what failed overnight, where it happened, and who should fix it.",
     did:
-      "I was the researcher and UX designer. I started with three weeks of before-sunrise ride-alongs across three states, mapped a superintendent’s day into three moments, and designed the map-first field app and the desktop redesign around them. Later I traced a crash-to-reinstall loop from three site reports to four chained bugs, and built the design system with a pixel-diff pipeline. I also took part in the build, fixing map selection performance and rebuilding the analytics layer on iOS.",
+      "I spent three weeks riding along with crews across three states. That changed what I put first: on desktop, start with what failed; on the phone, start with where it is. I redesigned the morning check and field workflows around those decisions, then worked on iOS performance and analytics.",
     result:
-      "Switching tabs now uses 100–288 MB less memory. Design fidelity improved from 11% to under 1% pixel difference. The desktop proof of concept paints the Course Report in 0.82 s and scrolls 1,158 stations at 60 fps.",
+      "The desktop redesign makes failures filterable from the morning report. In the field, the map keeps the station, its flag, and the crew’s notes in context. The desktop work is shown as a proof of concept; the iOS changes are covered in Building it.",
   },
   context: [
     "Lynx is Toro's central control system for golf irrigation: thousands of sprinkler stations per course, run from a desktop in the maintenance building. <strong>Lynx Drive</strong> brings that control into the field. Superintendents see live station status, adjust watering, and flag a head with a photo note for the crew, all from a phone.",
@@ -383,16 +383,15 @@ export const lynxDrive: Project = {
     numbers: [
       { value: 60, suffix: " fps", label: "Scrolling 1,158 station rows, no stalls", source: "Proof-of-concept performance findings" },
       { value: 16, prefix: "≤", suffix: " ms", label: "Tab switch, drill-down, and chart recompute (budgets 150–300 ms)", source: "Proof-of-concept performance findings" },
+      { value: 288, prefix: "≤", suffix: " MB", label: "Memory released on iOS tab switch (100–288 MB)", source: "Internal performance report" },
+      { value: 1, prefix: "<", suffix: "%", label: "Design-to-code pixel difference, down from 11%", source: "Repository history and design-to-code fidelity reports, Jan 2026" },
+      { value: 0.82, decimals: 2, suffix: " s", label: "Proof-of-concept cold start to a painted Course Report (budget 3 s)", source: "Proof-of-concept performance findings" },
     ],
   },
   outcome: {
     intro:
-      "The most important numbers here measure what users feel. The performance fix was small and targeted, and fidelity became something an automated check enforces rather than a matter of opinion.",
-    metrics: [
-      { value: 1, prefix: "<", suffix: "%", label: "Design-to-code pixel difference, down from 11%", source: "Repository history and design-to-code fidelity reports, Jan 2026" },
-      { value: 288, prefix: "≤", suffix: " MB", label: "Memory released on tab switch (100–288 MB)", source: "Internal performance report" },
-      { value: 0.82, decimals: 2, suffix: " s", label: "Proof-of-concept cold start to a painted Course Report (budget 3 s)", source: "Proof-of-concept performance findings" },
-    ],
+      "The new workflows show what to check first and preserve the context needed to hand a repair to the crew. I measured engineering performance separately; I don’t yet have a field measure for time to diagnose or crash-free use.",
+    metrics: [],
   },
   reflection: [
     "Most of my best Lynx work is invisible: a sync state that clears itself, a tap that no longer stalls. I've learned to make that kind of work legible to stakeholders by putting its cost next to its effect.",
