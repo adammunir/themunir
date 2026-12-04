@@ -52,6 +52,7 @@ jobs:
           username: ${{ secrets.IONOS_USERNAME }}
           password: ${{ secrets.IONOS_PASSWORD }}
           port: 22
+          sftp_only: true
           local_path: "./out/*"
           remote_path: ${{ secrets.IONOS_REMOTE_PATH }}
           sftpArgs: "-o StrictHostKeyChecking=no"
@@ -63,6 +64,7 @@ jobs:
           username: ${{ secrets.IONOS_USERNAME }}
           password: ${{ secrets.IONOS_PASSWORD }}
           port: 22
+          sftp_only: true
           local_path: "./out/.htaccess"
           remote_path: ${{ secrets.IONOS_REMOTE_PATH }}
           sftpArgs: "-o StrictHostKeyChecking=no"
